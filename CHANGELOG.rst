@@ -4,6 +4,42 @@ Ansible CrowdStrike Falcon Collection Release Notes
 
 .. contents:: Topics
 
+v4.16.0
+=======
+
+Release Summary
+---------------
+
+| Release Date: 2026-12-04
+| `Release Notes: <https://github.com/carlosmmatos-cs/ansible_collection_falcon/releases/tag/4.16.0>`__
+
+Minor Changes
+-------------
+
+- collection - turn on the ``no-log-password`` ansible-lint rule in ``.ansible-lint``.
+
+Bugfixes
+--------
+
+- collection - remove ``.gitignore`` from ``ignore-from-file`` in ``.yamllint``. The built collection does not include ``.gitignore``, so ansible-lint failed to load the yamllint configuration when it linted the collection artifact.
+- collection - update the ``repository``, ``documentation``, ``homepage`` and ``issues`` URLs in ``galaxy.yml`` to the current ``ansible_collection_falcon`` repository name.
+- collection - use full URLs for the links to ``tests/README.md`` in the README, so that the links work on Automation Hub.
+- eventstream event source - after an expired stream session, continue the stream after the last event that the plugin read. Before this fix, the plugin sent the last event again. With ``latest=true``, it lost the events that the stream received while it reconnected.
+- eventstream event source - close the HTTP session when authentication fails. Before this fix, aiohttp logged ``Unclosed client session`` and ``Unclosed connector``.
+- eventstream event source - close the stream connection before the plugin gets a new stream session. Before this fix, a reconnect could fail with ``Partition 0 not found in stream resources``, because the API does not list a partition that has an open connection.
+- eventstream event source - read all partitions of a stream at the same time. Before this fix, the plugin read only the first partition, because the connection to a partition stays open.
+- eventstream event source - reject ``offset=0`` together with ``latest=true``. Before this fix, the plugin accepted this pair because ``0`` is false, and ignored ``offset``.
+- eventstream event source - remove the ``RETURN`` documentation block and describe the event in ``description``. antsibull-docs 2.29 does not accept a ``RETURN`` block for EDA event sources.
+- eventstream event source - send the collection version in the ``crowdstrike-ansible/eda/<version>`` user agent. Before this fix, the user agent always sent ``4.2.1``. A unit test now makes sure that this version is the same as the ``galaxy.yml`` version.
+- eventstream event source - wait for the TLS connections to close when the plugin stops. Before this fix, Python could report an unclosed socket (``ResourceWarning``) when the rulebook stopped.
+
+New Modules
+-----------
+
+- crowdstrike.falcon.prevention_policy_precedence - Set the precedence of Falcon prevention policies
+- crowdstrike.falcon.response_policy_precedence - Set the precedence of Falcon Real Time Response policies
+- crowdstrike.falcon.sensor_update_policy_precedence - Set the precedence of Falcon sensor update policies
+
 v4.15.0
 =======
 
